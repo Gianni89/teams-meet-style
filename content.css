@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Teams -> Meet Style  (v2 layout)
+   ========================================================================== */
+
+/* ---------- Meet-ish dark theme (best effort, easily removed) ---------- */
+.gm-meet-theme,
+.gm-meet-theme body {
+  background-color: #131314 !important;
+}
+
+/* Round the main video/participant tiles like Meet. This targets generic
+   video containers; it is intentionally broad and may over/under-reach on
+   some Teams builds. */
+.gm-meet-theme video {
+  border-radius: 12px !important;
+}
+
+/* ---------- Floating, centered control bar (the signature Meet look) ---------- */
+.gm-toolbar {
+  position: fixed !important;
+  left: 50% !important;
+  bottom: 20px !important;
+  transform: translateX(-50%) !important;
+  width: auto !important;
+  max-width: 96vw !important;
+  height: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  padding: 8px 12px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  z-index: 2147483000 !important;
+}
+
+/* ---------- Generic Meet-style circular control button ---------- */
+.gm-ctl-btn {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background-color: #3c4043 !important;
+  color: #fff !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: background-color 0.15s ease !important;
+  box-shadow: none !important;
+}
+.gm-ctl-btn:hover { background-color: #4a4d51 !important; }
+
+/* mic/cam overlay buttons share the circular base */
+.gm-style-btn {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 48px !important;
+  height: 48px !important;
+  min-width: 48px !important;
+  min-height: 48px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background-color: #3c4043 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+.gm-style-btn:hover { background-color: #4a4d51 !important; }
+
+/* "off"/muted state -> Meet red circle */
+.gm-style-btn.gm-state-red { background-color: #ea4335 !important; }
+.gm-style-btn.gm-state-red:hover { background-color: #d33426 !important; }
+
+/* Leave / hang-up -> Meet's wide red pill */
+.gm-style-btn.gm-leave-btn,
+.gm-ctl-btn.gm-leave-btn {
+  width: 64px !important;
+  min-width: 64px !important;
+  border-radius: 24px !important;
+  background-color: #ea4335 !important;
+  margin-left: 8px !important;
+}
+.gm-style-btn.gm-leave-btn:hover,
+.gm-ctl-btn.gm-leave-btn:hover { background-color: #d33426 !important; }
+
+/* hide Teams' original glyph on the overlaid buttons, keep hit area */
+.gm-style-btn .gm-original-content { opacity: 0 !important; visibility: hidden !important; }
+
+.gm-overlay-icon {
+  position: absolute !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  pointer-events: none !important;
+}
+.gm-overlay-icon svg { width: 24px !important; height: 24px !important; display: block !important; }
